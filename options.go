@@ -2276,15 +2276,18 @@ func (opts *Options) SkipStatsUpdateOnDBOpen() bool {
 
 // SetSkipCheckingSSTFileSizesOnDBOpen skips checking sst file sizes on db openning
 //
+// NOTE(local patch): removed from the RocksDB C API in v11 (brew rocksdb 11.1.2);
+// commented out to allow building against the newer lib. See project README.
+//
 // Default: false
-func (opts *Options) SetSkipCheckingSSTFileSizesOnDBOpen(value bool) {
-	C.rocksdb_options_set_skip_checking_sst_file_sizes_on_db_open(opts.c, boolToChar(value))
-}
+// func (opts *Options) SetSkipCheckingSSTFileSizesOnDBOpen(value bool) {
+// 	C.rocksdb_options_set_skip_checking_sst_file_sizes_on_db_open(opts.c, boolToChar(value))
+// }
 
 // SkipCheckingSSTFileSizesOnDBOpen checks if skips_checking_sst_file_sizes_on_db_openning is set.
-func (opts *Options) SkipCheckingSSTFileSizesOnDBOpen() bool {
-	return charToBool(C.rocksdb_options_get_skip_checking_sst_file_sizes_on_db_open(opts.c))
-}
+// func (opts *Options) SkipCheckingSSTFileSizesOnDBOpen() bool {
+// 	return charToBool(C.rocksdb_options_get_skip_checking_sst_file_sizes_on_db_open(opts.c))
+// }
 
 /* Blob Options Settings */
 
